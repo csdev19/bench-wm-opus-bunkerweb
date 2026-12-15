@@ -1,0 +1,14 @@
+.git
+.idea/
+.vscode/
+**/__pycache__/
+# Local kit and scratch dir: may hold root-owned files that make `docker build .` fail
+.cache/
+
+env/
+src/deps/tmp_venv/
+tests/
+src/api/tests/
+**/Dockerfile
+src/common/README*.md
+src/common/core/*/README*.md
