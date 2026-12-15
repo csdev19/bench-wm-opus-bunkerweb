@@ -1,0 +1,209 @@
+{
+  "id": "crowdsec",
+  "stream": "no",
+  "name": "CrowdSec",
+  "description": "CrowdSec bouncer for BunkerWeb.",
+  "version": "2.0",
+  "settings": {
+    "USE_CROWDSEC": {
+      "context": "multisite",
+      "default": "no",
+      "help": "Activate CrowdSec bouncer.",
+      "id": "use-crowdsec",
+      "label": "Use CrowdSec",
+      "regex": "^(yes|no)$",
+      "type": "check"
+    },
+    "CROWDSEC_API": {
+      "context": "multisite",
+      "default": "http://crowdsec:8080",
+      "help": "Address of the CrowdSec API.",
+      "id": "crowdsec-api",
+      "label": "CrowdSec API",
+      "regex": "^.*$",
+      "type": "text"
+    },
+    "CROWDSEC_API_KEY": {
+      "context": "multisite",
+      "default": "",
+      "help": "Key for the CrowdSec API given by cscli bouncer add.",
+      "id": "crowdsec-api-key",
+      "label": "CrowdSec API key",
+      "regex": "^.*$",
+      "type": "password"
+    },
+    "CROWDSEC_MANAGEMENT_LOGIN": {
+      "context": "multisite",
+      "default": "",
+      "help": "Dedicated CrowdSec machine login for alert investigation and decision removal. Leave empty for read-only bouncer access.",
+      "id": "crowdsec-management-login",
+      "label": "CrowdSec management login",
+      "regex": "^[^\\r\\n]*$",
+      "type": "text"
+    },
+    "CROWDSEC_MANAGEMENT_PASSWORD": {
+      "context": "multisite",
+      "default": "",
+      "help": "Password of the dedicated CrowdSec management machine. Required with the management login; never use the bouncer API key here.",
+      "id": "crowdsec-management-password",
+      "label": "CrowdSec management password",
+      "regex": "^[^\\r\\n]*$",
+      "type": "password"
+    },
+    "CROWDSEC_MODE": {
+      "context": "multisite",
+      "default": "live",
+      "help": "Mode of the CrowdSec API (live or stream).",
+      "id": "crowdsec-mode",
+      "label": "CrowdSec Mode",
+      "regex": "^(live|stream)$",
+      "type": "select",
+      "select": ["live", "stream"]
+    },
+    "CROWDSEC_ENABLE_INTERNAL": {
+      "context": "multisite",
+      "default": "no",
+      "help": "Enable the analysis of the internal traffic.",
+      "id": "crowdsec-enable-internal",
+      "label": "CrowdSec enable internal",
+      "regex": "^(yes|no)$",
+      "type": "check"
+    },
+    "CROWDSEC_REQUEST_TIMEOUT": {
+      "context": "multisite",
+      "default": "1s",
+      "help": "Timeout in milliseconds for the HTTP requests done by the bouncer to query CrowdSec local API. Accepts a time suffix (ms, s, m, h, d, w, M, y); a bare number is milliseconds.",
+      "id": "crowdsec-request-timeout",
+      "label": "CrowdSec live request timeout",
+      "regex": "^[0-9]+(ms?|[shdwMy])?$",
+      "type": "text"
+    },
+    "CROWDSEC_EXCLUDE_LOCATION": {
+      "context": "multisite",
+      "default": "",
+      "help": "The locations to exclude while bouncing. It is a list of location, separated by commas.",
+      "id": "crowdsec-exclude-location",
+      "label": "CrowdSec exclude location",
+      "regex": "^.*$",
+      "type": "multivalue",
+      "separator": ","
+    },
+    "CROWDSEC_CACHE_SIZE": {
+      "context": "global",
+      "default": "100m",
+      "help": "Shared decision memory for all services, minimum 1m in whole megabytes (m/M). Stream mode needs two snapshots. After resize, reload or same-container restart, known bans/captchas restore from disk until expiry or reconciliation. Bootstrap lookups and backoff are per credentials/policy. Unknown IPs are allowed if LAPI is unavailable; a fresh container filesystem starts empty.",
+      "id": "crowdsec-cache-size",
+      "label": "CrowdSec decision cache size",
+      "regex": "^[1-9][0-9]*[mM]$",
+      "type": "text"
+    },
+    "CROWDSEC_METADATA_CACHE_SIZE": {
+      "context": "global",
+      "default": "24m",
+      "help": "Shared memory for optional CrowdSec report metadata across all services. Use a positive whole number of megabytes (m/M), minimum 1m. Metadata cannot evict decision records. Resizing on reload clears this optional metadata. Allow about 1m per 1,000 stream decisions, plus headroom.",
+      "id": "crowdsec-metadata-cache-size",
+      "label": "CrowdSec metadata cache size",
+      "regex": "^[1-9][0-9]*[mM]$",
+      "type": "text"
+    },
+    "CROWDSEC_CACHE_EXPIRATION": {
+      "context": "multisite",
+      "default": "1s",
+      "help": "The cache expiration, in second, for IPs that the bouncer store in cache in live mode. Accepts a time suffix (ms, s, m, h, d, w, M, y); a bare number is seconds.",
+      "id": "crowdsec-cache-expiration",
+      "label": "CrowdSec cache-expiration",
+      "regex": "^[0-9]+(ms?|[shdwMy])?$",
+      "type": "text"
+    },
+    "CROWDSEC_UPDATE_FREQUENCY": {
+      "context": "multisite",
+      "default": "10s",
+      "help": "The frequency of update, in second, to pull new/old IPs from the CrowdSec local API. Accepts a time suffix (ms, s, m, h, d, w, M, y); a bare number is seconds.",
+      "id": "crowdsec-update-frequency",
+      "label": "CrowdSec request timeout",
+      "regex": "^[0-9]+(ms?|[shdwMy])?$",
+      "type": "text"
+    },
+    "CROWDSEC_BAN_REFRESH": {
+      "context": "multisite",
+      "default": "0",
+      "help": "Turn CrowdSec blocks into short BunkerWeb bans that are renewed while the CrowdSec decision lasts. The value is the longest a ban lasts before CrowdSec is asked again. 0 disables it. A service with a CROWDSEC_EXCLUDE_LOCATION never gets CrowdSec bans. Accepts a time suffix (ms, s, m, h, d, w, M, y); a bare number is seconds.",
+      "id": "crowdsec-ban-refresh",
+      "label": "CrowdSec ban refresh",
+      "regex": "^\\d+(ms?|[shdwMy])?$",
+      "type": "text"
+    },
+    "CROWDSEC_APPSEC_URL": {
+      "context": "multisite",
+      "default": "",
+      "help": "URL of the Application Security Component.",
+      "id": "crowdsec-appsec-url",
+      "label": "AppSec URL",
+      "regex": "^.*$",
+      "type": "text"
+    },
+    "CROWDSEC_APPSEC_FAILURE_ACTION": {
+      "context": "multisite",
+      "default": "passthrough",
+      "help": "Behavior when the AppSec Component return a 500. Can let the request passthrough or deny it.",
+      "id": "crowdsec-appsec-failure-action",
+      "label": "AppSec failure action",
+      "regex": "^(passthrough|deny)$",
+      "type": "select",
+      "select": ["passthrough", "deny"]
+    },
+    "CROWDSEC_APPSEC_CONNECT_TIMEOUT": {
+      "context": "multisite",
+      "default": "100ms",
+      "help": "The timeout in milliseconds of the connection between the remediation component and AppSec Component. Accepts a time suffix (ms, s, m, h, d, w, M, y); a bare number is milliseconds.",
+      "id": "crowdsec-appsec-connect-timeout",
+      "label": "AppSec connect timeout",
+      "regex": "^[0-9]+(ms?|[shdwMy])?$",
+      "type": "text"
+    },
+    "CROWDSEC_APPSEC_SEND_TIMEOUT": {
+      "context": "multisite",
+      "default": "100ms",
+      "help": "The timeout in milliseconds to send data from the remediation component to the AppSec Component. Accepts a time suffix (ms, s, m, h, d, w, M, y); a bare number is milliseconds.",
+      "id": "crowdsec-appsec-send-timeout",
+      "label": "AppSec send timeout",
+      "regex": "^[0-9]+(ms?|[shdwMy])?$",
+      "type": "text"
+    },
+    "CROWDSEC_APPSEC_PROCESS_TIMEOUT": {
+      "context": "multisite",
+      "default": "500ms",
+      "help": "The timeout in milliseconds to process the request from the remediation component to the AppSec Component. Accepts a time suffix (ms, s, m, h, d, w, M, y); a bare number is milliseconds.",
+      "id": "crowdsec-appsec-process-timeout",
+      "label": "AppSec process timeout",
+      "regex": "^[0-9]+(ms?|[shdwMy])?$",
+      "type": "text"
+    },
+    "CROWDSEC_ALWAYS_SEND_TO_APPSEC": {
+      "context": "multisite",
+      "default": "no",
+      "help": "Send the request to the AppSec Component even if there is a decision for the IP.",
+      "id": "crowdsec-always-send-to-appsec",
+      "label": "Always send to AppSec",
+      "regex": "^(yes|no)$",
+      "type": "check"
+    },
+    "CROWDSEC_APPSEC_SSL_VERIFY": {
+      "context": "multisite",
+      "default": "no",
+      "help": "Verify the AppSec Component SSL certificate validity.",
+      "id": "crowdsec-appsec-ssl-verify",
+      "label": "AppSec SSL verify",
+      "regex": "^(yes|no)$",
+      "type": "check"
+    }
+  },
+  "jobs": [
+    {
+      "name": "crowdsec-conf",
+      "file": "crowdsec-conf.py",
+      "every": "once",
+      "reload": false
+    }
+  ]
+}

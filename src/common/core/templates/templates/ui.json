@@ -1,0 +1,53 @@
+{
+  "name": "Basic settings when using the web UI",
+  "settings": {
+    "USE_UI": "yes",
+    "SERVE_FILES": "no",
+    "USE_CLIENT_CACHE": "yes",
+    "CLIENT_CACHE_CONTROL": "public, max-age=604800",
+    "USE_GZIP": "yes",
+    "USE_CORS": "yes",
+    "CORS_ALLOW_ORIGIN": "self",
+    "INTERCEPTED_ERROR_CODES": "404 405 413 429 500 501 502 503 504",
+    "MAX_CLIENT_SIZE": "50m",
+    "REVERSE_PROXY_KEEPALIVE": "yes",
+    "REVERSE_PROXY_BUFFERING": "no",
+    "REVERSE_PROXY_REQUEST_BUFFERING": "no",
+    "KEEP_UPSTREAM_HEADERS": "Content-Security-Policy Content-Security-Policy-Report-Only Strict-Transport-Security X-Frame-Options X-Content-Type-Options Referrer-Policy",
+    "LIMIT_REQ_RATE": "6r/s",
+    "LIMIT_CONN_MAX_HTTP1": "25",
+    "LIMIT_CONN_MAX_HTTP2": "200",
+    "LIMIT_CONN_MAX_HTTP3": "200",
+    "MODSECURITY_REQ_BODY_NO_FILES_LIMIT": "256k",
+    "WHITELIST_RDNS": "",
+    "WHITELIST_ASN": ""
+  },
+  "steps": [
+    {
+      "title": "Dummy step",
+      "subtitle": "This is a dummy step to show the basic settings when using the web UI",
+      "settings": [
+        "USE_UI",
+        "SERVE_FILES",
+        "USE_CLIENT_CACHE",
+        "CLIENT_CACHE_CONTROL",
+        "USE_GZIP",
+        "USE_CORS",
+        "CORS_ALLOW_ORIGIN",
+        "INTERCEPTED_ERROR_CODES",
+        "MAX_CLIENT_SIZE",
+        "REVERSE_PROXY_KEEPALIVE",
+        "REVERSE_PROXY_BUFFERING",
+        "REVERSE_PROXY_REQUEST_BUFFERING",
+        "KEEP_UPSTREAM_HEADERS",
+        "LIMIT_REQ_RATE",
+        "LIMIT_CONN_MAX_HTTP1",
+        "LIMIT_CONN_MAX_HTTP2",
+        "LIMIT_CONN_MAX_HTTP3",
+        "MODSECURITY_REQ_BODY_NO_FILES_LIMIT",
+        "WHITELIST_RDNS",
+        "WHITELIST_ASN"
+      ]
+    }
+  ]
+}

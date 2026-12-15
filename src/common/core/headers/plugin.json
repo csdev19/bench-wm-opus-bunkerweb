@@ -1,0 +1,132 @@
+{
+  "id": "headers",
+  "name": "Headers",
+  "description": "Manage HTTP headers sent to clients.",
+  "version": "1.0",
+  "stream": "no",
+  "settings": {
+    "CUSTOM_HEADER": {
+      "context": "multisite",
+      "default": "",
+      "help": "Custom header to add (HeaderName: HeaderValue).",
+      "id": "custom-header",
+      "label": "Custom header (HeaderName: HeaderValue)",
+      "regex": "^([\\w\\-]+: .+)?$",
+      "type": "text",
+      "multiple": "custom-headers"
+    },
+    "REMOVE_HEADERS": {
+      "context": "multisite",
+      "default": "Server Expect-CT X-Powered-By X-AspNet-Version X-AspNetMvc-Version Public-Key-Pins",
+      "help": "Headers to remove (Header1 Header2 Header3 ...)",
+      "id": "remove-headers",
+      "label": "Remove headers",
+      "regex": "^(?! +$) *(?:[\\w\\-]+(?: +|$))*$",
+      "type": "multivalue"
+    },
+    "KEEP_UPSTREAM_HEADERS": {
+      "context": "multisite",
+      "default": "Content-Security-Policy Content-Security-Policy-Report-Only Permissions-Policy X-Frame-Options",
+      "help": "Headers to keep from upstream (Header1 Header2 Header3 ... or * for all).",
+      "id": "keep-upstream-headers",
+      "label": "Keep upstream headers",
+      "regex": "^( *(?:[\\w\\-]+(?: +|$))+|\\*)?$",
+      "type": "multivalue"
+    },
+    "STRICT_TRANSPORT_SECURITY": {
+      "context": "multisite",
+      "default": "max-age=63072000; includeSubDomains; preload",
+      "help": "Value for the Strict-Transport-Security (HSTS) header.",
+      "id": "strict-transport-security",
+      "label": "Strict-Transport-Security (HSTS)",
+      "regex": "^(max-age=\\d+(; includeSubDomains(; preload)?)?)?$",
+      "type": "text"
+    },
+    "COOKIE_FLAGS": {
+      "context": "multisite",
+      "default": "* HttpOnly SameSite=Lax",
+      "help": "Cookie flags automatically added to all cookies (value accepted for nginx_cookie_flag_module).",
+      "id": "cookie-flags",
+      "label": "Cookie flags",
+      "regex": "^((\\*|[^\\s;{}\"'\\\\]+)(\\s+([Hh]ttp[Oo]nly|[Ss]ecure|[Ss]ame[Ss]ite(=([Ll]ax|[Ss]trict|[Nn]one))?))+)?$",
+      "type": "text",
+      "multiple": "cookie-flags"
+    },
+    "COOKIE_AUTO_SECURE_FLAG": {
+      "context": "multisite",
+      "default": "yes",
+      "help": "Automatically add the Secure flag to all cookies.",
+      "id": "cookie-auto-secure-flag",
+      "label": "Cookie auto Secure flag",
+      "regex": "^(yes|no)$",
+      "type": "check"
+    },
+    "CONTENT_SECURITY_POLICY": {
+      "context": "multisite",
+      "default": "object-src 'none'; form-action 'self'; frame-ancestors 'self';",
+      "help": "Value for the Content-Security-Policy header.",
+      "id": "content-security-policy",
+      "label": "Content-Security-Policy",
+      "regex": "^.*$",
+      "type": "text"
+    },
+    "CONTENT_SECURITY_POLICY_REPORT_ONLY": {
+      "context": "multisite",
+      "default": "no",
+      "help": "Send reports for violations of the Content-Security-Policy header instead of blocking them.",
+      "id": "content-security-policy-report-only",
+      "label": "Content-Security-Policy-Report-Only",
+      "regex": "^(yes|no)$",
+      "type": "check"
+    },
+    "REFERRER_POLICY": {
+      "context": "multisite",
+      "default": "strict-origin-when-cross-origin",
+      "help": "Value for the Referrer-Policy header.",
+      "id": "referrer-policy",
+      "label": "Referrer-Policy",
+      "regex": "^(?!^(,| ))((, )?(no-referrer-when-downgrade|no-referrer|origin-when-cross-origin|same-origin|strict-origin-when-cross-origin|strict-origin|origin|unsafe-url))*$",
+      "type": "text"
+    },
+    "PERMISSIONS_POLICY": {
+      "context": "multisite",
+      "default": "accelerometer=(), ambient-light-sensor=(), aria-notify=(), attribution-reporting=(), autoplay=(), bluetooth=(), browsing-topics=(), camera=(), captured-surface-control=(), ch-device-memory=(), ch-downlink=(), ch-dpr=(), ch-ect=(), ch-prefers-color-scheme=(), ch-prefers-reduced-motion=(), ch-prefers-reduced-transparency=(), ch-rtt=(), ch-save-data=(), ch-ua-arch=(), ch-ua-bitness=(), ch-ua-form-factors=(), ch-ua-full-version-list=(), ch-ua-full-version=(), ch-ua-high-entropy-values=(), ch-ua-mobile=(), ch-ua-model=(), ch-ua-platform-version=(), ch-ua-platform=(), ch-ua-wow64=(), ch-ua=(), ch-viewport-height=(), ch-viewport-width=(), ch-width=(), compute-pressure=(), cross-origin-isolated=(), deferred-fetch-minimal=(), deferred-fetch=(), device-attributes=(), digital-credentials-create=(), digital-credentials-get=(), display-capture=(), encrypted-media=(), execution-while-not-rendered=(), execution-while-out-of-viewport=(), focus-without-user-activation=(), fullscreen=(), gamepad=(), geolocation=(), gyroscope=(), haptics=(), hid=(), identity-credentials-get=(), idle-detection=(), interest-cohort=(), keyboard-map=(), language-detector=(), language-model=(), local-fonts=(), local-network-access=(), local-network=(), loopback-network=(), magnetometer=(), manual-text=(), media-playback-while-not-visible=(), microphone=(), midi=(), on-device-speech-recognition=(), otp-credentials=(), payment=(), picture-in-picture=(), private-state-token-issuance=(), private-state-token-redemption=(), proofreader=(), publickey-credentials-create=(), publickey-credentials-get=(), publickey-credentials-remote-client-data-json=(), rewriter=(), screen-wake-lock=(), serial=(), speaker-selection=(), storage-access=(), summarizer=(), tools=(), translator=(), unbounded-element=(), unload=(), usb=(), vertical-scroll=(), web-app-installation=(), web-share=(), webnn=(), window-management=(), writer=(), xr-spatial-tracking=()",
+      "help": "Value for the Permissions-Policy header.",
+      "id": "permissions-policy",
+      "label": "Permissions-Policy",
+      "regex": "^(?![ ])(,? ?([a-z0-9\\-]+)=(\\*|\\(( ?(self|\\u0022https?:\\/\\/[\\-\\w@:%.+~#=][\\-\\w\\(\\)!@:%+.~#?&\\/=$]*\\u0022)(?=[ \\)]))*\\)))*$",
+      "type": "multivalue",
+      "separator": ", "
+    },
+    "X_FRAME_OPTIONS": {
+      "context": "multisite",
+      "default": "SAMEORIGIN",
+      "help": "Value for the X-Frame-Options header.",
+      "id": "x-frame-options",
+      "label": "X-Frame-Options",
+      "regex": "^(DENY|SAMEORIGIN)?$",
+      "type": "select",
+      "select": ["", "DENY", "SAMEORIGIN"]
+    },
+    "X_CONTENT_TYPE_OPTIONS": {
+      "context": "multisite",
+      "default": "nosniff",
+      "help": "Value for the X-Content-Type-Options header.",
+      "id": "x-content-type-options",
+      "label": "X-Content-Type-Options",
+      "regex": "^(nosniff)?$",
+      "type": "select",
+      "select": ["", "nosniff"]
+    },
+    "X_DNS_PREFETCH_CONTROL": {
+      "context": "multisite",
+      "default": "off",
+      "help": "Value for the X-DNS-Prefetch-Control header.",
+      "id": "x-dns-prefetch-control",
+      "label": "X-DNS-Prefetch-Control",
+      "regex": "^(on|off)$",
+      "type": "select",
+      "select": ["on", "off"]
+    }
+  }
+}

@@ -1,0 +1,22 @@
+/*
+* Core overrides: index only.
+* Rules live in overrides/<part>.css. Browsers follow these imports in dev;
+* misc/build/merge_css_imports.py inlines them into this file in every image build.
+*/
+
+@charset "UTF-8";
+@import url("overrides/tokens.css");
+@import url("overrides/base.css");
+@import url("overrides/base-colors.css");
+@import url("overrides/layout.css");
+@import url("overrides/forms-multiselect.css");
+@import url("overrides/forms-multivalue.css");
+@import url("overrides/forms.css");
+@import url("overrides/tables.css");
+@import url("overrides/modals.css");
+@import url("overrides/editors.css");
+@import url("overrides/raw-config.css");
+@import url("overrides/plugins.css");
+@import url("overrides/pages.css");
+@import url("overrides/pro.css");
+@import url("overrides/dark-generic.css");

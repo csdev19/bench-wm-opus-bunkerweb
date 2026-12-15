@@ -1,0 +1,175 @@
+{
+  "id": "modsecurity",
+  "name": "ModSecurity",
+  "description": "Management of the ModSecurity WAF.",
+  "version": "1.0",
+  "stream": "no",
+  "settings": {
+    "USE_MODSECURITY": {
+      "context": "multisite",
+      "default": "yes",
+      "help": "Enable ModSecurity WAF.",
+      "id": "use-modsecurity",
+      "label": "Use ModSecurity",
+      "regex": "^(yes|no)$",
+      "type": "check"
+    },
+    "USE_MODSECURITY_CRS": {
+      "context": "multisite",
+      "default": "yes",
+      "help": "Enable OWASP Core Rule Set.",
+      "id": "use-modsecurity-crs",
+      "label": "Use Core Rule Set",
+      "regex": "^(yes|no)$",
+      "type": "check"
+    },
+    "USE_MODSECURITY_CRS_PLUGINS": {
+      "context": "multisite",
+      "default": "yes",
+      "help": "Enable OWASP Core Rule Set plugins.",
+      "id": "use-modsecurity-crs-plugins",
+      "label": "Use Core Rule Set Plugins",
+      "regex": "^(yes|no)$",
+      "type": "check"
+    },
+    "MODSECURITY_CRS_VERSION": {
+      "context": "multisite",
+      "default": "4",
+      "help": "Version of the OWASP Core Rule Set to use with ModSecurity (3 or 4). Note: nightly is deprecated and will default to v4.",
+      "id": "modsecurity-crs-version",
+      "label": "Core Rule Set Version",
+      "regex": "^(3|4|nightly)$",
+      "type": "select",
+      "select": ["3", "4"]
+    },
+    "MODSECURITY_CRS_PLUGINS": {
+      "context": "multisite",
+      "default": "",
+      "help": "List of OWASP CRS plugins (plugin-name[/tag] or URL) to download and install (separated with spaces). (Not compatible with CRS version 3)",
+      "id": "modsecurity-crs-plugins",
+      "label": "Core Rule Set Plugins",
+      "regex": "^.*$",
+      "type": "multivalue"
+    },
+    "USE_MODSECURITY_GLOBAL_CRS": {
+      "context": "global",
+      "default": "no",
+      "help": "Use ModSecurity CRS in global mode to improve rules loading when you have many services.",
+      "id": "use-modsecurity-global-crs",
+      "label": "ModSecurity global CRS mode",
+      "regex": "^(yes|no)$",
+      "type": "check"
+    },
+    "MODSECURITY_SEC_AUDIT_ENGINE": {
+      "context": "multisite",
+      "default": "RelevantOnly",
+      "help": "SecAuditEngine directive of ModSecurity.",
+      "id": "modsecurity-sec-audit-engine",
+      "label": "SecAuditEngine",
+      "regex": "^(On|RelevantOnly|Off)$",
+      "type": "select",
+      "select": ["On", "RelevantOnly", "Off"]
+    },
+    "MODSECURITY_SEC_RULE_ENGINE": {
+      "context": "multisite",
+      "default": "On",
+      "help": "SecRuleEngine directive of ModSecurity.",
+      "id": "modsecurity-sec-rule-engine",
+      "label": "SecRuleEngine",
+      "regex": "^(On|DetectionOnly|Off)$",
+      "type": "select",
+      "select": ["On", "DetectionOnly", "Off"]
+    },
+    "MODSECURITY_SEC_AUDIT_LOG_PARTS": {
+      "context": "multisite",
+      "default": "BCFH",
+      "help": "SecAuditLogParts directive of ModSecurity. Parts A and Z are always included automatically as prefix and suffix.",
+      "id": "modsecurity-sec-audit-log-parts",
+      "label": "SecAuditLogParts",
+      "regex": "^[A-KZ]*$",
+      "separator": "",
+      "type": "multiselect",
+      "multiselect": [
+        { "id": "B", "label": "B - Request headers", "value": "B" },
+        { "id": "C", "label": "C - Request body", "value": "C" },
+        { "id": "D", "label": "D - Reserved (not used)", "value": "D" },
+        { "id": "E", "label": "E - Intended response body", "value": "E" },
+        { "id": "F", "label": "F - Response headers", "value": "F" },
+        { "id": "G", "label": "G - Reserved (not used)", "value": "G" },
+        { "id": "H", "label": "H - Audit log trailer", "value": "H" },
+        {
+          "id": "I",
+          "label": "I - Compact request body (alternative to C)",
+          "value": "I"
+        },
+        { "id": "J", "label": "J - Upload file information", "value": "J" },
+        { "id": "K", "label": "K - List of matched rules", "value": "K" }
+      ]
+    },
+    "MODSECURITY_SEC_AUDIT_LOG_TYPE": {
+      "context": "multisite",
+      "default": "Serial",
+      "help": "Audit writer: Serial uses one file; Concurrent writes per-transaction files and keeps SecAuditLog as the index. In global CRS mode, set this globally.",
+      "id": "modsecurity-sec-audit-log-type",
+      "label": "SecAuditLogType",
+      "regex": "^(Serial|Concurrent)$",
+      "type": "select",
+      "select": ["Serial", "Concurrent"]
+    },
+    "MODSECURITY_SEC_AUDIT_LOG_STORAGE_DIR": {
+      "context": "multisite",
+      "default": "",
+      "help": "Concurrent audit storage: an absolute directory preprovisioned on each BunkerWeb instance, writable/searchable by the nginx worker. The operator manages persistence and recursive retention. In global CRS mode, set this globally.",
+      "id": "modsecurity-sec-audit-log-storage-dir",
+      "label": "SecAuditLogStorageDir",
+      "regex": "^(?:/(?:[A-Za-z0-9_.-]+/)*[A-Za-z0-9_.-]+/?)?$",
+      "type": "text"
+    },
+    "MODSECURITY_SEC_AUDIT_LOG": {
+      "context": "multisite",
+      "default": "/var/log/bunkerweb/modsec_audit.log",
+      "help": "Audit file for Serial, index file for Concurrent. Must be a regular file because the writer locks it, which is not possible on a pipe or stream. Must end in .log, under /var/log/bunkerweb/.",
+      "id": "modsecurity-sec-audit-log",
+      "label": "SecAuditLog",
+      "regex": "^/var/log/bunkerweb/[\\w-][\\w.-]*\\.log$",
+      "type": "text"
+    },
+    "MODSECURITY_REQ_BODY_NO_FILES_LIMIT": {
+      "context": "multisite",
+      "default": "131072",
+      "help": "SecRequestBodyNoFilesLimit directive of ModSecurity.",
+      "id": "modsecurity-req-body-no-files-limit",
+      "label": "SecRequestBodyNoFilesLimit",
+      "regex": "^[0-9]+[kKmMgG]?$",
+      "type": "text"
+    },
+    "MODSECURITY_SEC_REQUEST_BODY_LIMIT": {
+      "context": "multisite",
+      "default": "",
+      "help": "SecRequestBodyLimit directive of ModSecurity. Maximum request body size that ModSecurity will inspect (k/m/g suffixes, e.g. 10m). Requests over this limit follow SecRequestBodyLimitAction (Reject by default). When empty, derived from MAX_CLIENT_SIZE. Set 0 for no limit (not recommended, may cause out-of-memory kills). NGINX enforces MAX_CLIENT_SIZE first, so a higher value here has no effect. REVERSE_PROXY_MAX_CLIENT_SIZE overrides this value for its own location.",
+      "id": "modsecurity-sec-request-body-limit",
+      "label": "SecRequestBodyLimit",
+      "regex": "^([0-9]+[kKmMgG]?)?$",
+      "type": "text"
+    },
+    "MODSECURITY_SEC_REQUEST_BODY_LIMIT_ACTION": {
+      "context": "multisite",
+      "default": "Reject",
+      "help": "SecRequestBodyLimitAction directive of ModSecurity. Reject returns HTTP 413 for requests exceeding the body limit. ProcessPartial inspects only the portion within the limit and forwards the full request to the backend (useful for large file uploads, but reduces WAF coverage for non-file content types like JSON or form data).",
+      "id": "modsecurity-sec-request-body-limit-action",
+      "label": "SecRequestBodyLimitAction",
+      "regex": "^(Reject|ProcessPartial)$",
+      "type": "select",
+      "select": ["Reject", "ProcessPartial"]
+    }
+  },
+  "jobs": [
+    {
+      "name": "download-crs-plugins",
+      "file": "download-crs-plugins.py",
+      "every": "day",
+      "reload": true,
+      "async": true
+    }
+  ]
+}

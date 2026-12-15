@@ -1,0 +1,19 @@
+FROM redhat/ubi9-init:9.8@sha256:2eccab5765fe55593ce3d65b2fe65df49a7523e92f0b1ff05d9a9120caa1cfb1
+
+ENV NGINX_VERSION=1.30.6
+
+# Copy rocky repo
+COPY src/linux/rocky-9.repo /etc/yum.repos.d/rocky.repo
+RUN sed -i "s/%ARCH%/$(uname -m)/g" /etc/yum.repos.d/rocky.repo
+
+# Copy RPM-GPG-KEY-Rocky-9
+COPY src/linux/RPM-GPG-KEY-Rocky-9 /etc/pki/rpm-gpg/RPM-GPG-KEY-Rocky-9
+
+# Import RPM-GPG-KEY-Rocky-9
+RUN rpm --import /etc/pki/rpm-gpg/RPM-GPG-KEY-Rocky-9
+
+COPY src/linux/nginx.repo /etc/yum.repos.d/nginx.repo
+
+RUN dnf install https://dl.fedoraproject.org/pub/epel/epel-release-latest-9.noarch.rpm -y && \
+    dnf install php-fpm yum-utils mariadb postgresql -y && \
+    dnf install -y https://nginx.org/packages/rhel/9/$(uname -m)/RPMS/nginx-${NGINX_VERSION}-1.el9.ngx.$(uname -m).rpm

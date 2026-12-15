@@ -1,0 +1,13 @@
+/var/log/bunkerweb/*.log
+{
+    su nginx nginx
+    daily
+    maxsize 100M
+    rotate 14
+    copytruncate
+    compress
+    delaycompress
+    missingok
+    notifempty
+    create 0640 nginx nginx
+}

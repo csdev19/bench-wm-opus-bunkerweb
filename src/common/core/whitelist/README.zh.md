@@ -1,0 +1,191 @@
+白名单插件允许您定义一个受信任的 IP 地址列表，这些地址可以绕过其他安全过滤器。
+要阻止不需要的客户端，请参考 [黑名单插件](#blacklist)。
+
+白名单插件提供了一种全面的方法，可以根据各种客户端属性明确允许访问您的网站。此功能提供了一种安全机制：符合特定条件的访问者将被授予立即访问权限，而所有其他访问者则必须通过常规的安全检查。
+
+**工作原理：**
+
+1.  您定义应被“列入白名单”的访问者的标准（_IP 地址、网络、反向 DNS、ASN、用户代理或 URI 模式_）。
+2.  当访问者尝试访问您的网站时，BunkerWeb 会检查他们是否符合任何这些白名单标准。
+3.  如果访问者符合任何白名单规则，他们将被授予访问您网站的权限，并**绕过所有其他安全检查**。
+4.  如果访问者不符合任何白名单标准，他们将照常通过所有正常的安全检查。
+5.  白名单可以按计划从外部来源自动更新。
+
+### 如何使用
+
+请按照以下步骤配置和使用白名单功能：
+
+1. **启用该功能：** 白名单默认启用（`USE_WHITELIST=yes`），包含预设的反向 DNS 后缀和 ASN `32934`。请检查这些可信来源；设置 `USE_WHITELIST=no` 可禁用白名单。
+2.  **配置允许规则：** 定义哪些 IP、网络、反向 DNS 模式、ASN、用户代理或 URI 应被列入白名单。
+3.  **添加外部来源：** 配置用于自动下载和更新白名单数据的 URL。
+4.  **监控访问：** 检查 [Web UI](web-ui.md) 以查看哪些访问者被允许或拒绝。
+
+!!! info "流模式"
+    当使用流模式时，仅执行 IP、反向 DNS 和 ASN 检查。
+
+### 配置设置
+
+**通用**
+
+| 设置            | 默认值 | 上下文    | 多选 | 描述                                             |
+| --------------- | ------ | --------- | ---- | ------------------------------------------------ |
+| `USE_WHITELIST` | `yes` | multisite | 否   | **启用白名单：** 设置为 `yes` 以启用白名单功能。 |
+| `WHITELIST_URLS_REFRESH_INTERVAL` | `1h` | multisite | 否 | **URL 刷新间隔：** 再次下载前缓存必须达到的最短时间。接受不带单位的秒数或时间后缀（`ms`、`s`、`m`、`h`、`d`、`w`、`M`、`y`）。 |
+
+=== "IP 地址"
+    **功能说明：** 根据访问者的 IP 地址或网络将其列入白名单。这些访问者将绕过所有安全检查。
+
+    | 设置                       | 默认值 | 上下文    | 多选 | 描述                                                                          |
+    | -------------------------- | ------ | --------- | ---- | ----------------------------------------------------------------------------- |
+    | `WHITELIST_IP`             |        | multisite | 否   | **IP 白名单：** 允许的 IP 地址或网络（CIDR 表示法）列表，以空格分隔。         |
+    | `WHITELIST_IP_URLS`        |        | multisite | 否   | **IP 白名单 URL：** 包含要列入白名单的 IP 地址或网络的 URL 列表，以空格分隔。 |
+
+    !!! info "列表格式"
+        URL 列表可以包含每行一个条目（以 `#` 或 `;` 开头的行是注释，每行只读取第一个词）、CSV、JSON 文档或 JSON Lines。IP 列表中，逗号也用于分隔字段；JSON 列表会保留每个值为 IP 地址或网络的字符串。添加片段可筛选 JSON 列表的一部分：`#key` 保留 `key` 下的值，`#key=value` 保留 `key` 等于或包含 `value` 的对象，`&` 用于组合条件。例如：`https://ip-ranges.amazonaws.com/ip-ranges.json#service=CLOUDFRONT`。URL 带有片段时只保留片段选中的内容；如果列表不是 JSON 格式，则不会保留任何内容。
+
+=== "反向 DNS"
+    **功能说明：** 根据访问者的域名（反向）将其列入白名单。这对于允许来自特定组织或网络的访问者按其域名访问非常有用。
+
+    | 设置                         | 默认值 | 上下文    | 多选 | 描述                                                                           |
+    | ---------------------------- | ------ | --------- | ---- | ------------------------------------------------------------------------------ |
+    | `WHITELIST_RDNS`             | `.google.com .googlebot.com .yandex.ru .yandex.net .yandex.com .search.msn.com .baidu.com .baidu.jp .crawl.yahoo.net .fwd.linkedin.com .twitter.com .twttr.com .discord.com` | multisite | 否   | **rDNS 白名单：** 允许的反向 DNS 后缀列表，以空格分隔。                        |
+    | `WHITELIST_RDNS_GLOBAL`      | `yes`  | multisite | 否   | **仅限全局 rDNS：** 当设置为 `yes` 时，仅对全局 IP 地址执行 rDNS 白名单检查。  |
+    | `WHITELIST_RDNS_URLS`        |        | multisite | 否   | **rDNS 白名单 URL：** 包含要列入白名单的反向 DNS 后缀的 URL 列表，以空格分隔。 |
+
+=== "ASN"
+    **功能说明：** 使用自治系统编号（ASN）将来自特定网络提供商的访问者列入白名单。ASN 标识 IP 属于哪个提供商或组织。
+
+    | 设置                        | 默认值 | 上下文    | 多选 | 描述                                                                  |
+    | --------------------------- | ------ | --------- | ---- | --------------------------------------------------------------------- |
+    | `WHITELIST_ASN`             | `32934` | multisite | 否   | **ASN 白名单：** 允许的自治系统编号列表，以空格分隔。                 |
+    | `WHITELIST_ASN_URLS`        |        | multisite | 否   | **ASN 白名单 URL：** 包含要列入白名单的 ASN 的 URL 列表，以空格分隔。 |
+
+=== "用户代理"
+    **功能说明：** 根据访问者声称使用的浏览器或工具将其列入白名单。这对于允许访问特定的已知工具或服务非常有效。
+
+    | 设置                               | 默认值 | 上下文    | 多选 | 描述                                                                         |
+    | ---------------------------------- | ------ | --------- | ---- | ---------------------------------------------------------------------------- |
+    | `WHITELIST_USER_AGENT`             |        | multisite | 否   | **用户代理白名单：** 允许的用户代理模式（PCRE 正则表达式）列表，以空格分隔。 |
+    | `WHITELIST_USER_AGENT_URLS`        |        | multisite | 否   | **用户代理白名单 URL：** 包含要列入白名单的用户代理模式的 URL 列表。         |
+
+=== "URI"
+    **功能说明：** 将对您网站上特定 URL 的请求列入白名单。这对于允许访问特定端点而不考虑其他因素很有帮助。
+
+    | 设置                        | 默认值 | 上下文    | 多选 | 描述                                                                      |
+    | --------------------------- | ------ | --------- | ---- | ------------------------------------------------------------------------- |
+    | `WHITELIST_URI`             |        | multisite | 否   | **URI 白名单：** 允许的 URI 模式（PCRE 正则表达式）列表，以空格分隔。     |
+    | `WHITELIST_URI_URLS`        |        | multisite | 否   | **URI 白名单 URL：** 包含要列入白名单的 URI 模式的 URL 列表，以空格分隔。 |
+
+    !!! tip "锚定路径模式时要覆盖其下的所有内容"
+        请写 `^/admin(/|$)` 而不是 `^/admin$`。只锚定单一精确路径的模式不会匹配 `/admin/`、`/admin%2f` 或 `/admin;foo`，而你的应用仍可能在这些路径上提供同一资源。匹配基于解码并规范化后的路径，因此 `/a/../admin` 和 `//admin` 已被覆盖。
+
+=== "请求头"
+    **功能说明：** 将携带指定请求头的请求列入白名单，按名称匹配，并可选地用 PCRE 正则匹配其值。适用于能够发送共享密钥的可信探针或网关。
+
+    | 设置                       | 默认值 | 上下文       | 多选  | 描述                                                        |
+    | ------------------------ | --- | --------- | --- | --------------------------------------------------------- |
+    | `WHITELIST_HEADER_NAME`  |     | multisite | 是   | **请求头名称：** 使请求加入白名单的请求头名称。成对编号：`_NAME_1` 与 `_VALUE_1` 配对。 |
+    | `WHITELIST_HEADER_VALUE` |     | multisite | 是   | **请求头值：** 请求头值必须匹配的 PCRE 正则表达式。留空则仅检查该请求头是否存在。            |
+
+    !!! warning "请求头规则是共享密钥"
+        任何客户端都能发送请求头，因此请求头规则是一种持有者令牌，而非网络层控制。请仅通过 HTTPS 提供，用 `^` 和 `$` 锚定正则（默认不锚定，`abc` 也会匹配 `xabcx`），并定期轮换其值。若 BunkerWeb 位于代理之后，该代理必须覆盖客户端自行发送的同名请求头。 这些规则仅适用于 HTTP：stream 服务不携带请求头，因此在那里不会有任何匹配。 它也不会解除已有的封禁：被封禁的 IP 在白名单执行之前就已被拒绝。
+
+!!! info "URL 格式支持"
+    所有 `*_URLS` 设置都支持 HTTP/HTTPS URL 以及使用 `file:///` 前缀的本地文件路径。支持使用 `http://user:pass@url` 格式进行基本身份验证。
+
+!!! tip "定期更新"
+    任务每小时运行一次。`WHITELIST_URLS_REFRESH_INTERVAL` 设置再次下载前 URL 缓存必须达到的最短时间（默认：`1h`）。对于每天最多允许下载一次的提供商，请使用 `24h`；设置为 `0` 则每次任务运行时都下载。缓存仍有效或下载失败时，会保留上次的有效条目。在此插件内，各服务共享 URL 缓存：最短的间隔可能触发下载，因此对于有下载频率限制的同一 URL，请在所有使用它的服务上设置相同的间隔。
+
+!!! warning "安全绕过"
+    被列入白名单的访问者将完全**绕过 BunkerWeb 中的所有其他安全检查**，包括 WAF 规则、速率限制、恶意机器人检测以及任何其他安全机制。仅对您绝对信任的来源使用白名单。
+
+### 配置示例
+
+=== "基本组织访问"
+
+    一个简单的配置，将公司办公室的 IP 列入白名单：
+
+    ```yaml
+    USE_WHITELIST: "yes"
+    WHITELIST_IP: "192.168.1.0/24 10.0.0.0/8 203.0.113.42"
+    ```
+
+=== "高级配置"
+
+    一个更全面的配置，具有多个白名单标准：
+
+    ```yaml
+    USE_WHITELIST: "yes"
+
+    # 公司和受信任的合作伙伴资产
+    WHITELIST_IP: "192.168.1.0/24 203.0.113.0/24"
+    WHITELIST_RDNS: ".company.com .partner-company.org"
+    WHITELIST_ASN: "12345 67890"  # 公司和合作伙伴的 ASN
+    WHITELIST_USER_AGENT: "(?:\b)CompanyBot(?:\b) (?:\b)PartnerCrawler(?:\b)"
+
+    # 外部受信任的来源
+    WHITELIST_IP_URLS: "https://example.com/trusted-networks.txt"
+    WHITELIST_USER_AGENT_URLS: "https://example.com/trusted-crawlers.txt"
+    ```
+
+=== "使用本地文件"
+
+    使用本地文件进行白名单的配置：
+
+    ```yaml
+    USE_WHITELIST: "yes"
+    WHITELIST_IP_URLS: "file:///path/to/ip-whitelist.txt"
+    WHITELIST_RDNS_URLS: "file:///path/to/rdns-whitelist.txt"
+    WHITELIST_ASN_URLS: "file:///path/to/asn-whitelist.txt"
+    WHITELIST_USER_AGENT_URLS: "file:///path/to/user-agent-whitelist.txt"
+    WHITELIST_URI_URLS: "file:///path/to/uri-whitelist.txt"
+    ```
+
+=== "API 访问模式"
+
+    一个专注于仅允许访问特定 API 端点的配置：
+
+    ```yaml
+    USE_WHITELIST: "yes"
+    WHITELIST_URI: "^/api/v1/public/ ^/api/v1/status"
+    WHITELIST_IP: "192.168.1.0/24"  # 适用于所有端点的内部网络
+    ```
+
+=== "知名爬虫"
+
+    一个将常见的搜索引擎和社交媒体爬虫列入白名单的配置：
+
+    ```yaml
+    USE_WHITELIST: "yes"
+
+    # 使用反向 DNS 进行验证以增加安全性
+    WHITELIST_RDNS: ".googlebot.com .search.msn.com .crawl.yahoo.net .yandex.com .baidu.com .facebook.com"
+    WHITELIST_RDNS_GLOBAL: "yes"  # 仅检查全局 IP
+    ```
+
+    此配置允许合法的爬虫索引您的网站，而不会受到可能阻止它们的速率限制或其他安全措施的影响。rDNS 检查有助于验证爬虫是否确实来自其声称的公司。
+
+### 使用本地列表文件
+
+Whitelist、Greylist 和 Blacklist 插件提供的 `*_URLS` 设置共用同一个下载器。当你引用 `file:///` URL 时：
+
+- 路径会在 **scheduler** 容器内解析（Docker 部署通常为 `bunkerweb-scheduler`）。请将文件挂载到该容器，并确保 scheduler 用户拥有读取权限。
+- 每个文件都是 UTF-8 编码的纯文本，每行一个条目。空行会被忽略，注释行必须以 `#` 或 `;` 开头。不支持 `//` 注释。
+- 各类列表的条目要求：
+  - **IP 列表** 接受 IPv4/IPv6 地址或 CIDR 网段（例如 `192.0.2.10` 或 `2001:db8::/48`）。
+  - **rDNS 列表** 需要没有空格的后缀（例如 `.search.msn.com`），并会自动转换为小写。
+  - **ASN 列表** 可以仅包含编号（`32934`），或带 `AS` 前缀的编号（`AS15169`）。
+  - **User-Agent 列表** 视为 PCRE 模式，整行（包括空格）都会保留。请把注释放在独立行，避免被当成模式。
+  - **URI 列表** 必须以 `/` 开头，可以使用 `^`、`$` 等 PCRE 标记。
+
+符合格式的示例文件：
+
+```text
+# /etc/bunkerweb/lists/ip-whitelist.txt
+192.0.2.10
+198.51.100.0/24
+
+# /etc/bunkerweb/lists/ua-whitelist.txt
+(?:^|\s)FriendlyScanner(?:\s|$)
+TrustedMonitor/\d+\.\d+
+```

@@ -1,0 +1,27 @@
+{% for _, a in ipairs(acknowledgements) do %}
+Acknowledgments: {*a*}
+{% end %}
+{% if canonical and #canonical > 0 then %}
+  {% for _, ca in ipairs(canonical) do %}
+Canonical: {*ca*}
+  {% end %}
+{% else %}
+Canonical: https://{*server_name*}{*uri*}
+{% end %}
+{% for _, c in ipairs(contact) do %}
+Contact: {*c*}
+{% end %}
+{% for _, cs in ipairs(csaf) do %}
+CSAF: {*cs*}
+{% end %}
+{% for _, e in ipairs(encryption) do %}
+Encryption: {*e*}
+{% end %}
+Expires: {*expires*}
+{% for _, h in ipairs(hiring) do %}
+Hiring: {*h*}
+{% end %}
+{% for _, p in ipairs(policy) do %}
+Policy: {*p*}
+{% end %}
+Preferred-Languages: {*preferred_lang*}

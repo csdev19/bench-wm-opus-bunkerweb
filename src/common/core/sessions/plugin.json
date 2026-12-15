@@ -1,0 +1,81 @@
+{
+  "id": "sessions",
+  "name": "Sessions",
+  "description": "Management of session used by other plugins.",
+  "version": "1.0",
+  "stream": "yes",
+  "settings": {
+    "SESSIONS_SECRET": {
+      "context": "global",
+      "default": "random",
+      "help": "Secret used to encrypt sessions variables for storing data related to challenges.",
+      "id": "session-secret",
+      "label": "Sessions secret",
+      "regex": "^.+$",
+      "type": "password"
+    },
+    "SESSIONS_NAME": {
+      "context": "global",
+      "default": "random",
+      "help": "Name of the cookie given to clients.",
+      "id": "sessions-name",
+      "label": "Sessions name",
+      "regex": "^[a-zA-Z0-9_-]+$",
+      "type": "text"
+    },
+    "SESSIONS_DOMAIN": {
+      "context": "multisite",
+      "default": "",
+      "help": "Domain attribute set on the session cookie for this server (e.g. `example.com` or `.example.com`). Leave empty to keep the cookie scoped to the exact host. Set it to a parent registrable domain to share the session (and therefore antibot/challenge state) across sibling subdomains. In a multisite setup, configure this per-server so unrelated tenants never receive a cross-tenant `Domain` attribute.",
+      "id": "sessions-domain",
+      "label": "Sessions cookie domain",
+      "regex": "^(?!(?:\\d+\\.)+\\d+$)(?!\\d+$)(\\.?[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+)?$",
+      "type": "text"
+    },
+    "SESSIONS_IDLING_TIMEOUT": {
+      "context": "global",
+      "default": "30m",
+      "help": "Maximum time (in seconds) of inactivity before the session is invalidated. Accepts a time suffix (ms, s, m, h, d, w, M, y); a bare number is seconds.",
+      "id": "sessions-idling-timeout",
+      "label": "Sessions idling timeout",
+      "regex": "^[0-9]+(ms?|[shdwMy])?$",
+      "type": "text"
+    },
+    "SESSIONS_ROLLING_TIMEOUT": {
+      "context": "global",
+      "default": "1h",
+      "help": "Maximum time (in seconds) before a session must be renewed. Accepts a time suffix (ms, s, m, h, d, w, M, y); a bare number is seconds.",
+      "id": "sessions-rolling-timeout",
+      "label": "Sessions rolling timeout",
+      "regex": "^[0-9]+(ms?|[shdwMy])?$",
+      "type": "text"
+    },
+    "SESSIONS_ABSOLUTE_TIMEOUT": {
+      "context": "global",
+      "default": "1d",
+      "help": "Maximum time (in seconds) before a session is destroyed. Accepts a time suffix (ms, s, m, h, d, w, M, y); a bare number is seconds.",
+      "id": "sessions-absolute-timeout",
+      "label": "Sessions absolute timeout",
+      "regex": "^[0-9]+(ms?|[shdwMy])?$",
+      "type": "text"
+    },
+    "SESSIONS_CHECK_IP": {
+      "context": "global",
+      "default": "yes",
+      "help": "Destroy session if IP address is different than original one.",
+      "id": "sessions-check-ip",
+      "label": "Sessions check IP",
+      "regex": "^(yes|no)$",
+      "type": "check"
+    },
+    "SESSIONS_CHECK_USER_AGENT": {
+      "context": "global",
+      "default": "yes",
+      "help": "Destroy session if User-Agent is different than original one.",
+      "id": "sessions-user-agent",
+      "label": "Sessions check User-Agent",
+      "regex": "^(yes|no)$",
+      "type": "check"
+    }
+  }
+}
